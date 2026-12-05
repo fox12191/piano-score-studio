@@ -4,6 +4,14 @@
 
 当前版本：**0.8.0**。本项目处于初版阶段，扫描谱识别、手机 USB-MIDI 及不同电钢琴型号仍需按设备验证。
 
+## 下载最新版
+
+打开 [GitHub Releases → Latest](https://github.com/fox12191/piano-score-studio/releases/latest)，下载适合设备的安装包：
+
+- **Windows 64 位**：下载 `琴谱工作台-0.8.0-Windows-x64.zip`，解压后运行 `PianoScoreStudio.exe`。这是免安装版本，首次下载文件较大，因为包含离线音频分析组件。
+- **Android**：下载 `琴谱工作台-Android-v0.8.0.apk`，在手机上打开并按系统提示安装。此 APK 使用调试签名，适合个人安装。
+- 发布页同时提供 SHA-256 校验文件。源码和构建说明见本仓库其余目录。
+
 ## 功能一览
 
 - USB-MIDI 输入、屏幕琴键、录音、节拍器、音轨与电脑合成音色。
