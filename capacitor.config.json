@@ -1,0 +1,9 @@
+{
+  "appId": "com.pianostudio.workbench",
+  "appName": "琴谱工作台",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#18191d",
+    "allowMixedContent": false
+  }
+}

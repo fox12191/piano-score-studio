@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="black" data-scheme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18191d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>琴谱工作台</title>
+  <script type="module" src="/src/app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="i-piano" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M9 5v8m6-8v8M9 16v3m6-3v3"/><path d="M8 5h2v9H8zm6 0h2v9h-2z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 19V5h7l3 3h8v3M3 19l4-8h15l-4 8z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m14 6 4 4M4 20l4.2-1 11-11a2.8 2.8 0 0 0-4-4l-11 11z"/></symbol>
+    <symbol id="i-grip" viewBox="0 0 24 24"><path d="M6 9h12M6 15h12"/></symbol>
+    <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="i-exit-fullscreen" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="m8 4-5 5 5 5M3 9h12a5 5 0 0 1 0 10h-4"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6v14M3 4h5l4 2 4-2h5v14h-5l-4 2-4-2H3z"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M8 3v5m8-5v5M5 8h14m-2 0v4a5 5 0 0 1-10 0V8m5 9v4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="3"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M10 17V5l10-2v12M10 8l10-2"/><ellipse cx="7" cy="17" rx="3" ry="2.2"/><ellipse cx="17" cy="15" rx="3" ry="2.2"/></symbol>
+    <symbol id="i-chord" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18M16 17V4"/><ellipse cx="13.5" cy="11" rx="2.5" ry="1.8" fill="currentColor"/><ellipse cx="13.5" cy="17" rx="2.5" ry="1.8" fill="currentColor"/></symbol>
+    <symbol id="i-transcribe" viewBox="0 0 24 24"><path d="M3 12h1m3-4v8m4-11v14m4-12v10m4-5h2m-1-8v4m-2-2h4"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zm4 4a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5m-18 4 9 5 9-5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-4 4 3 4-6 5 6"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="m9 4 1-2h4l1 2 2 1 2-.1 2 3-1 2v3l1 2-2 3h-2l-2 1-1 3h-4l-1-3-2-1H5l-2-3 1-2v-3L3 8l2-3h2z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+  </svg>
+
+  <header class="titlebar">
+    <span class="app-mark" title="琴谱工作台"><svg class="icon"><use href="#i-piano"/></svg></span>
+    <nav class="menubar" aria-label="应用菜单">
+      <div class="menu"><button class="menu-toggle" aria-expanded="false">文件</button>
+        <div class="menu-popover" hidden>
+          <button data-action="new">新建乐谱 <kbd>Ctrl+N</kbd></button>
+          <button data-action="open">打开文件… <kbd>Ctrl+O</kbd></button>
+          <button data-action="recent">最近打开…</button>
+          <button data-action="demo">打开示例</button>
+          <hr>
+          <button data-action="save">保存工程 <kbd>Ctrl+S</kbd></button>
+          <button data-action="save-as">另存为… <kbd>Ctrl+Shift+S</kbd></button>
+          <button data-action="export">导出…</button>
+          <button data-action="close">关闭标签 <kbd>Ctrl+W</kbd></button>
+        </div>
+      </div>
+      <div class="menu"><button class="menu-toggle" aria-expanded="false">编辑</button>
+        <div class="menu-popover" hidden>
+          <button data-action="undo">撤销 <kbd>Ctrl+Z</kbd></button>
+          <button data-action="redo">重做 <kbd>Ctrl+Y</kbd></button>
+          <button data-action="edit">校对乐谱</button>
+          <button data-action="metadata">校对曲名与速度</button>
+          <button data-action="transcribe">从录音生成谱稿</button>
+        </div>
+      </div>
+      <div class="menu"><button class="menu-toggle" aria-expanded="false">查看</button>
+        <div class="menu-popover" hidden>
+          <button data-action="music">AI 音乐转谱…</button>
+          <hr>
+          <button data-action="staff">五线谱</button>
+          <button data-action="numbered">简谱</button>
+          <hr>
+          <button data-action="zoom-in">放大谱面</button>
+          <button data-action="zoom-out">缩小谱面</button>
+          <button data-action="zoom-reset">重置缩放</button>
+          <button data-action="fullscreen">谱面全屏 <kbd>F11</kbd></button>
+          <button data-action="dock">显示 / 收起底部面板</button>
+          <button data-action="inspector">显示 / 收起右侧面板</button>
+          <button data-action="chords">实时和弦</button>
+        </div>
+      </div>
+    </nav>
+    <span class="app-title">琴谱工作台</span>
+    <div class="top-actions">
+      <select id="export-format" aria-label="导出格式">
+        <optgroup label="谱面"><option value="pdf">PDF</option><option value="png">PNG</option><option value="score">MusicXML</option><option value="mxl">MXL</option></optgroup>
+        <optgroup label="电脑音色"><option value="wave">WAV</option><option value="mp3">MP3</option><option value="flac">FLAC</option></optgroup>
+        <optgroup label="演奏事件"><option value="midi">MIDI</option></optgroup>
+      </select>
+      <button id="open-export" class="primary"><svg class="icon"><use href="#i-download"/></svg>导出</button>
+    </div>
+  </header>
+
+  <div class="tabbar">
+    <div id="tabs" class="tabs" role="tablist" aria-label="打开的乐谱"></div>
+    <button id="new-tab" class="icon-button" title="新建乐谱" aria-label="新建乐谱"><svg class="icon"><use href="#i-plus"/></svg></button>
+    <button id="choose-score" class="icon-button" title="导入五线谱 (Ctrl+O)" aria-label="导入五线谱"><svg class="icon"><use href="#i-open"/></svg></button>
+    <button id="choose-music" class="icon-button" title="AI 音乐转谱" aria-label="AI 音乐转谱"><svg class="icon"><use href="#i-transcribe"/></svg></button>
+  </div>
+
+  <main id="workspace" class="workspace">
+    <div class="editor-column">
+      <section class="score-pane" aria-labelledby="score-title">
+        <header class="score-toolbar">
+          <div class="document-heading">
+            <div class="document-meta"><span id="score-source" class="tag"></span><span id="score-stats"></span></div>
+            <h1 id="score-title">正在打开乐谱…</h1>
+          </div>
+          <div class="sheet-controls">
+            <div class="segments" aria-label="谱式">
+              <button id="show-staff" aria-pressed="true">五线谱</button>
+              <button id="show-numbered" aria-pressed="false">简谱</button>
+            </div>
+            <select id="sheet-layout" aria-label="谱面版式" title="谱面版式"><option value="classic">经典版式</option><option value="compact">紧凑版式</option></select>
+            <label class="jump-label" title="输入小节位置后按 Enter">小节 <input id="jump-bar" type="number" min="1" value="1" aria-label="跳到小节"></label>
+            <div class="zoom-controls">
+              <button class="icon-button" id="zoom-out" aria-label="缩小谱面">−</button>
+              <button class="icon-button" id="zoom-reset" aria-label="重置缩放">100%</button>
+              <button class="icon-button" id="zoom-in" aria-label="放大谱面">+</button>
+            </div>
+            <button id="open-editor" class="icon-button" title="校对乐谱" aria-label="校对乐谱"><svg class="icon"><use href="#i-edit"/></svg></button>
+            <button id="score-fullscreen" class="icon-button" title="谱面全屏（F11）" aria-label="谱面全屏"><svg class="icon"><use href="#i-fullscreen"/></svg><span id="fullscreen-label" hidden>退出全屏</span></button>
+          </div>
+        </header>
+        <div id="score-notice" class="notice" role="status" hidden></div>
+        <div id="scan-review" class="notice review" hidden><span id="scan-review-text">请对照原件校对识别结果。</span><div class="panel-actions"><button id="scan-metadata">曲名与速度</button><button id="approve-scan">确认已校对</button></div></div>
+        <div id="numbered-warnings" class="notice review" hidden></div>
+        <div id="sheet-window" class="sheet-window" tabindex="-1">
+          <div id="score-empty" class="empty-score" hidden>
+            <svg class="icon"><use href="#i-music"/></svg>
+            <strong id="empty-title">打开或新建乐谱</strong><span id="empty-description">也可以将 MusicXML、PDF 或谱图拖到这里。</span>
+            <div><button id="empty-open">打开文件</button><button id="load-demo">打开示例</button></div>
+          </div>
+          <div id="sheet-surface" class="sheet-surface" aria-label="乐谱谱面" hidden>
+            <div id="practice-cursor" class="practice-cursor" hidden></div>
+          </div>
+        </div>
+        <footer id="practice-indicator" class="practice-bar">
+          <div><strong id="practice-heading">弹对才前进</strong><span id="practice-feedback" role="status">选中一份谱后开始练习。</span></div>
+          <output id="practice-progress" hidden></output>
+          <button id="toggle-practice"><svg class="icon"><use href="#i-play"/></svg><span>开始练习</span></button>
+        </footer>
+      </section>
+
+      <div id="dock-resizer" class="dock-resizer" role="separator" aria-label="调整底部面板高度" aria-orientation="horizontal" tabindex="0"></div>
+      <section id="dock" class="dock">
+        <header class="dock-header">
+          <div class="dock-tabs"><button id="roll-mode" aria-pressed="true">钢琴卷帘</button><button id="events-mode" aria-pressed="false">事件</button></div>
+          <div class="transport" aria-label="录制和播放">
+            <button id="play-audio" title="播放或暂停"><svg class="icon"><use href="#i-play"/></svg><span>回放</span></button>
+            <button id="stop-audio" class="icon-button" title="回到开头" aria-label="停止回放"><svg class="icon"><use href="#i-stop"/></svg></button>
+            <button id="toggle-record" class="record"><span class="record-dot"></span><span>开始录制</span></button>
+            <label title="播放来源"><select id="transport-source" aria-label="播放来源"><option value="score">当前谱面</option><option value="mix">全轨混音</option><option value="track">选定音轨</option></select></label>
+            <label class="transport-tempo">BPM <input id="tempo" aria-label="录制 BPM" type="number" min="40" max="240" value="84"></label>
+            <select id="meter" aria-label="录制拍号"><option value="4">4/4</option><option value="3">3/4</option><option value="2">2/4</option></select>
+            <button class="icon-button" id="hide-dock" aria-label="收起底部面板" title="收起底部面板"><svg class="icon"><use href="#i-chevron"/></svg></button>
+          </div>
+        </header>
+        <div class="dock-options">
+          <output id="transport-position">1.1 · 00:00.0</output>
+          <label><input id="metronome-enabled" type="checkbox" checked> 节拍器</label>
+          <label><input id="count-in" type="checkbox"> 预备一小节</label>
+          <label><input id="loop-enabled" type="checkbox"> 循环小节</label>
+          <div class="loop-fields" id="loop-fields" hidden><input id="loop-from" type="number" min="1" value="1" aria-label="循环起始小节"><span>至</span><input id="loop-to" type="number" min="1" value="2" aria-label="循环结束小节"></div>
+          <span id="record-description" role="status">就绪</span>
+          <div class="octaves"><button id="octave-down" class="icon-button" aria-label="降低一个八度">−</button><output id="octave-range"></output><button id="octave-up" class="icon-button" aria-label="升高一个八度">+</button></div>
+        </div>
+        <div class="roll-scroll" id="roll-scroll">
+          <div class="roll-corner"><svg class="icon"><use href="#i-piano"/></svg><span>琴键</span></div>
+          <div class="roll-ruler" id="roll-ruler"></div>
+          <div id="keyboard" class="roll-keys" role="group" aria-label="竖向钢琴键盘"></div>
+          <div class="roll-grid" id="roll-grid"><svg id="roll-notes" xmlns="http://www.w3.org/2000/svg"></svg><div id="roll-playhead" class="roll-playhead"></div></div>
+        </div>
+        <div id="event-table" class="event-table" hidden>
+          <table><thead><tr><th>时间</th><th>小节 · 拍</th><th>轨道</th><th>事件</th><th>音高</th><th>力度 / 数值</th></tr></thead><tbody id="event-rows"></tbody></table>
+          <div class="event-paging"><button id="event-prev">上一页</button><output id="event-page"></output><button id="event-next">下一页</button></div>
+        </div>
+      </section>
+    </div>
+
+    <aside id="inspector" class="inspector" aria-label="工具面板">
+      <header><h2 id="inspector-title">音轨</h2><button id="close-inspector" class="icon-button" aria-label="关闭工具面板"><svg class="icon"><use href="#i-close"/></svg></button></header>
+      <section class="inspector-panel" data-panel="tracks">
+        <div class="panel-actions"><button id="add-track"><svg class="icon"><use href="#i-plus"/></svg>新建音轨</button><button id="generate-score">生成谱稿</button></div>
+        <div id="track-list" class="track-list"></div>
+        <p class="muted">选中音轨后录制。静音和独奏会影响全轨混音。</p>
+      </section>
+      <section class="inspector-panel" data-panel="scan" hidden>
+        <p id="scan-filename" class="file-label"></p>
+        <div class="page-selector"><button id="scan-prev" aria-label="上一页原件">‹</button><select id="scan-pages" aria-label="原件页码"></select><button id="scan-next" aria-label="下一页原件">›</button></div>
+        <div id="scan-preview" class="scan-preview"></div>
+        <div class="panel-actions"><button id="scan-rotate-left">左转 90°</button><button id="scan-rotate-right">右转 90°</button></div>
+        <div class="panel-actions"><button id="scan-retry">重识别本页</button><button id="scan-diagnostics">复制诊断</button></div>
+        <div id="scan-state" class="muted" role="status"></div>
+      </section>
+      <section class="inspector-panel" data-panel="input" hidden>
+        <div class="device-status"><span id="device-dot" class="status-dot"></span><span id="device-status">未连接电钢琴</span></div>
+        <button id="connect-midi">连接 MIDI 设备</button>
+        <label id="device-field" class="field" hidden>输入设备<select id="midi-devices"></select></label>
+        <p id="midi-signal" class="muted" role="status"></p>
+        <details id="midi-monitor" open><summary>输入测试</summary><ol id="input-events"></ol></details>
+      </section>
+      <section class="inspector-panel" data-panel="practice" hidden>
+        <p>开始练习后，正确按下高亮的音符或和弦即可前进。</p>
+        <p>左键点音符选到这一组，点小节里的谱线可跳到该小节开头。练习中也可以随时跳转。</p>
+        <p class="muted">可使用电钢琴、电脑键盘或底部竖向琴键。按错时保留当前位置。</p>
+        <button id="practice-shortcut">开始 / 结束练习</button>
+      </section>
+      <section id="chord-panel" class="inspector-panel" data-panel="chords" hidden>
+        <div class="chord-overview"><span class="muted">当前和弦</span><strong id="live-chord-name">等待弹奏</strong></div>
+        <div class="chord-card">
+          <h3>右手 <span>高音谱表</span></h3>
+          <div id="chord-right-staff" class="chord-staff"></div>
+          <p id="chord-right-notes" class="chord-pitches">—</p>
+        </div>
+        <div class="chord-card">
+          <h3>左手 <span>低音谱表</span></h3>
+          <div id="chord-left-staff" class="chord-staff"></div>
+          <p id="chord-left-notes" class="chord-pitches">—</p>
+        </div>
+        <p class="muted">按 C4 分手。C4 及以上显示在右手谱，低于 C4 显示在左手谱。松开琴键后音符消失。</p>
+      </section>
+      <section class="inspector-panel" data-panel="edit" hidden>
+        <p>左键上下拖动音符可以改音高。右键点音符可以用琴键选音，或添加、删除音符。</p>
+        <p class="muted">右键点五线谱的线或空白拍位，可插入强弱、踏板和速度记号。可用 Ctrl+Z 撤销。</p>
+        <button id="edit-from-panel">按小节校对</button>
+      </section>
+      <section class="inspector-panel" data-panel="tone" hidden>
+        <p id="tone-track" class="file-label"></p>
+        <div class="segments"><button data-tone="piano" aria-pressed="true">钢琴</button><button data-tone="electric" aria-pressed="false">电钢琴</button><button data-tone="organ" aria-pressed="false">管风琴</button></div>
+        <p class="muted" id="audio-status">电脑音色用于播放和音频导出。</p>
+      </section>
+    </aside>
+    <nav id="activity" class="activity" aria-label="快捷工具">
+      <button id="activity-grip" type="button" aria-label="移动工具栏" title="拖动工具栏，双击归位。也可以用方向键移动，按 Home 归位。"><svg class="icon"><use href="#i-grip"/></svg></button>
+      <button data-tool="tracks" title="音轨" aria-label="音轨"><svg class="icon"><use href="#i-layers"/></svg></button>
+      <button data-tool="scan" title="原件预览" aria-label="原件预览"><svg class="icon"><use href="#i-image"/></svg></button>
+      <button data-tool="edit" title="谱面编辑" aria-label="谱面编辑"><svg class="icon"><use href="#i-edit"/></svg></button>
+      <button data-tool="practice" title="练习" aria-label="练习"><svg class="icon"><use href="#i-music"/></svg></button>
+      <button data-tool="chords" title="实时和弦" aria-label="实时和弦"><svg class="icon"><use href="#i-chord"/></svg></button>
+      <button data-tool="input" title="MIDI 输入" aria-label="MIDI 输入"><svg class="icon"><use href="#i-plug"/></svg></button>
+      <button data-tool="tone" title="音色" aria-label="音色"><svg class="icon"><use href="#i-sound"/></svg></button>
+    </nav>
+  </main>
+
+  <section id="note-context" class="note-context" role="dialog" aria-labelledby="note-context-title" hidden>
+    <header class="note-menu-head">
+      <div><strong id="note-context-title">编辑音符</strong><p id="note-context-location" class="muted"></p></div>
+      <button type="button" id="close-note-context" class="icon-button" aria-label="关闭谱面菜单"><svg class="icon"><use href="#i-close"/></svg></button>
+    </header>
+    <div id="note-edit-controls" class="note-edit-controls">
+      <div class="pitch-picker">
+        <div class="pitch-keyboard" id="context-piano" role="group" aria-label="音高琴键"></div>
+        <div class="field pitch-octave"><label for="context-octave">八度</label><select id="context-octave" aria-label="选择八度"></select><output id="context-selected-pitch"></output></div>
+      </div>
+      <p id="note-context-hint" class="muted"></p>
+      <div class="note-context-actions">
+        <button type="button" id="context-add" class="primary">添加音符</button>
+        <button type="button" id="context-change">修改音高</button>
+        <button type="button" id="context-delete" class="danger">删除音符</button>
+      </div>
+      <div class="note-mark-row" id="note-articulations">
+        <span>演奏符号</span>
+        <div class="symbol-buttons">
+          <button data-mark="articulation" data-choice="staccato" title="断奏" aria-label="断奏">·</button>
+          <button data-mark="articulation" data-choice="accent" title="重音" aria-label="重音">&gt;</button>
+          <button data-mark="articulation" data-choice="tenuto" title="保持音" aria-label="保持音">—</button>
+          <button data-mark="articulation" data-choice="fermata" title="延长记号" aria-label="延长记号"><svg class="icon" viewBox="0 0 24 24"><path d="M4 14a8 8 0 0 1 16 0"/><circle cx="12" cy="13" r="1.3" fill="currentColor"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div id="staff-mark-controls" class="staff-mark-controls" hidden>
+      <div class="note-mark-row"><span>强弱</span><div class="symbol-buttons dynamics-buttons">
+        <button data-mark="dynamics" data-choice="pp" title="很弱" aria-label="很弱 pp">pp</button>
+        <button data-mark="dynamics" data-choice="p" title="弱" aria-label="弱 p">p</button>
+        <button data-mark="dynamics" data-choice="mp" title="中弱" aria-label="中弱 mp">mp</button>
+        <button data-mark="dynamics" data-choice="mf" title="中强" aria-label="中强 mf">mf</button>
+        <button data-mark="dynamics" data-choice="f" title="强" aria-label="强 f">f</button>
+        <button data-mark="dynamics" data-choice="ff" title="很强" aria-label="很强 ff">ff</button>
+      </div></div>
+      <div class="note-mark-row"><span>延音踏板</span><div class="symbol-buttons">
+        <button data-mark="pedal" data-choice="start" aria-label="踏板踩下"><b>Ped.</b> 踩下</button>
+        <button data-mark="pedal" data-choice="stop" aria-label="踏板松开"><b>✱</b> 松开</button>
+      </div></div>
+      <div class="note-mark-row"><label for="staff-mark-tempo">速度</label><div class="symbol-buttons">
+        <input id="staff-mark-tempo" type="number" min="30" max="300" step="1" aria-label="速度标记 BPM">
+        <button id="add-staff-tempo">插入速度</button>
+      </div></div>
+    </div>
+    <output id="note-context-status" role="status" hidden></output>
+    <footer class="note-menu-footer"><button type="button" id="context-undo"><svg class="icon"><use href="#i-undo"/></svg>返回上一步</button><kbd>Ctrl+Z</kbd></footer>
+  </section>
+  <div id="note-drag-preview" class="note-drag-preview" aria-hidden="true" hidden>
+    <svg viewBox="0 0 22 31" width="22" height="31"><ellipse cx="9" cy="24" rx="6" ry="4" transform="rotate(-18 9 24)" fill="currentColor"/><path d="M14 22V3" stroke="currentColor" stroke-width="1.5"/></svg>
+    <span id="drag-pitch-label"></span>
+  </div>
+  <div id="note-edit-effect" class="note-edit-effect" aria-hidden="true" hidden><span></span></div>
+
+  <footer class="statusbar">
+    <button id="open-settings" class="icon-button" title="设置" aria-label="设置"><svg class="icon"><use href="#i-settings"/></svg></button>
+    <span id="recognition-status">正在检查乐谱识别组件…</span><span id="global-status" role="status"></span>
+    <span id="app-version" class="status-end">Windows 桌面版</span>
+  </footer>
+
+  <dialog id="new-dialog">
+    <form id="new-form">
+      <header><h2>新建乐谱</h2><button type="button" class="icon-button close-dialog" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></header>
+      <label class="field">曲名<input id="new-title" maxlength="100" value="未命名乐谱" required></label>
+      <div class="fields three">
+        <label class="field">调号<select id="new-key"></select></label>
+        <label class="field">拍号<select id="new-meter"><option value="4">4/4</option><option value="3">3/4</option><option value="2">2/4</option></select></label>
+        <label class="field">BPM<input id="new-tempo" type="number" min="40" max="240" value="84" required></label>
+      </div>
+      <footer><button type="button" class="close-dialog">取消</button><button class="primary" type="submit">创建乐谱</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="music-dialog" aria-labelledby="music-title">
+    <form id="music-form">
+      <header><h2 id="music-title">AI 音乐转谱</h2><button type="button" class="icon-button close-dialog" aria-label="关闭音乐转谱"><svg class="icon"><use href="#i-close"/></svg></button></header>
+      <p class="muted">在本机分析 WAV、MP3、FLAC 或 OGG，生成两种难度的钢琴谱。有人声的歌曲可提取主唱旋律及伴奏和弦。</p>
+      <div class="music-file"><button type="button" id="music-choose">选择音频…</button><span class="file-label" id="music-filename">尚未选择音频</span></div>
+      <label class="field music-mode">识别方式<select id="music-mode"><option value="song">歌曲转谱 · 人声与和弦</option><option value="instrument">乐器转谱 · 纯钢琴或单件乐器</option></select></label>
+      <fieldset id="music-fields" class="fields three" hidden>
+        <label class="field">开始（秒）<input id="music-start" type="number" min="0" step="any" value="0" required></label>
+        <label class="field">结束（秒）<input id="music-end" type="number" min="1" step="any" required></label>
+        <label class="field">速度（BPM）<input id="music-tempo" type="number" min="40" max="240" placeholder="自动估算"></label>
+        <div id="music-song-options">
+          <label class="field">拍号<select id="music-meter"><option value="4">4/4</option><option value="3">3/4</option><option value="2">2/4</option></select></label>
+          <label class="check"><input id="music-fills" type="checkbox" checked>进阶版在句尾加花</label>
+        </div>
+      </fieldset>
+      <p class="muted">每次选 1 至 120 秒。歌曲模式的分离与识别需要一些时间，可以先试短片段。</p>
+      <progress id="music-progress" max="1" aria-label="音乐转谱进度" hidden></progress>
+      <output id="music-status" role="status"></output>
+      <footer><button type="button" class="close-dialog">取消</button><button type="submit" id="music-transcribe" class="primary" disabled>生成两种难度</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="score-editor">
+    <header><h2>校对乐谱</h2><button class="icon-button close-dialog" aria-label="关闭校对"><svg class="icon"><use href="#i-close"/></svg></button></header>
+    <p class="muted">修改谱稿中的音符，原始录音会单独保留。</p>
+    <div class="fields editor-fields">
+      <label class="field">小节<select id="editor-bar"></select></label>
+      <label class="field">音符<select id="editor-note"></select></label>
+      <label class="field">新音高<select id="editor-pitch"></select></label>
+    </div>
+    <output id="editor-status" role="status"></output>
+    <footer><button class="danger" id="delete-note">删除音符</button><button class="primary" id="change-pitch">应用音高</button></footer>
+  </dialog>
+
+  <dialog id="settings-dialog">
+    <header><h2>设置</h2><button class="icon-button close-dialog" aria-label="关闭设置"><svg class="icon"><use href="#i-close"/></svg></button></header>
+    <label class="field">界面主题<select id="theme-select"><option value="black">黑色</option><option value="white">白色</option><option value="acrylic">亚克力（跟随系统）</option></select></label>
+    <p class="muted" id="theme-status"></p>
+    <button id="open-tutorial" class="settings-tutorial">
+      <span class="settings-tutorial-icon"><svg class="icon"><use href="#i-book"/></svg></span>
+      <span><strong>新手教程</strong><small>动画演示转谱、和弦、练习与谱面操作</small></span>
+      <span class="settings-tutorial-arrow" aria-hidden="true">›</span>
+    </button>
+    <footer><button class="primary close-dialog">完成</button></footer>
+  </dialog>
+
+  <dialog id="tutorial-dialog" class="tutorial-dialog" aria-labelledby="tutorial-title">
+    <header class="tutorial-header">
+      <div><p class="tutorial-kicker">琴谱工作台 · 操作指南</p><h2 id="tutorial-title">新手教程</h2></div>
+      <button class="icon-button close-dialog" aria-label="关闭教程"><svg class="icon"><use href="#i-close"/></svg></button>
+    </header>
+    <nav id="tutorial-steps" class="tutorial-steps" aria-label="教程章节"></nav>
+    <div class="tutorial-content">
+      <figure id="tutorial-stage" class="tutorial-stage" data-scene="focus" aria-label="工作台操作动画">
+        <svg viewBox="0 0 540 276" aria-hidden="true" class="tutorial-art">
+          <defs>
+            <pattern id="tutorial-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#b9a9fa" stroke-opacity=".12"/></pattern>
+            <g id="tutorial-stave" fill="none" stroke="#716d81" stroke-width="1.2"><path d="M0 0h264M0 13h264M0 26h264M0 39h264M0 52h264M145 0v52M264 0v52"/><path d="M22 54c8 8 17-1 15-9l-8-39c-3-14 7-22 11-15 9 13-6 20-14 27-12 10-5 22 8 17 8-3 5-15-3-13-5 1-6 7-3 9" stroke="#232033" stroke-width="2.2"/></g>
+            <g id="tutorial-note" fill="currentColor"><ellipse cx="0" cy="0" rx="7" ry="4.6" transform="rotate(-19)"/><path d="M6-2v-26" stroke="currentColor" stroke-width="1.8"/></g>
+            <path id="tutorial-pointer" d="M1 1v21l5-5 3 7 4-2-3-7 8-1z" fill="#f9f6ff" stroke="#57428f" stroke-width="1.6" stroke-linejoin="round"/>
+            <path id="tutorial-short-stave" d="M0 0h166M0 8h166M0 16h166M0 24h166M0 32h166M166 0v32" fill="none" stroke="#8d839e" stroke-width="1"/>
+            <rect id="tutorial-demo-window" x="31" y="25" width="478" height="225" rx="12" fill="#2b2539" stroke="#72628e"/>
+          </defs>
+          <rect width="540" height="276" fill="url(#tutorial-grid)"/>
+          <g data-art="focus">
+            <rect x="75" y="36" width="390" height="201" rx="14" fill="none" stroke="#b09cf8" stroke-opacity=".4" stroke-dasharray="4 5"/>
+            <g class="demo-window">
+              <rect x="84" y="45" width="372" height="183" rx="10" fill="#302a41" stroke="#8d7ab7"/>
+              <path d="M85 74h370" stroke="#574969"/>
+              <circle cx="103" cy="60" r="3" fill="#b39cec"/><circle cx="115" cy="60" r="3" fill="#74628e"/><circle cx="127" cy="60" r="3" fill="#74628e"/>
+              <rect x="100" y="90" width="339" height="121" rx="5" fill="#f8f5ff"/>
+              <use href="#tutorial-stave" x="135" y="127"/>
+              <g color="#252035"><use href="#tutorial-note" x="201" y="166"/><use href="#tutorial-note" x="255" y="140"/><use href="#tutorial-note" x="331" y="153"/></g>
+              <path d="M422 55h8v8m-15 0v-8h3" fill="none" stroke="#c9b7ff" stroke-width="1.5"/>
+            </g>
+            <g class="demo-focus-key"><rect x="240" y="209" width="60" height="31" rx="7" fill="#bca8f3"/><text x="270" y="230" text-anchor="middle" font-size="14" font-weight="700" fill="#221936">F11</text></g>
+          </g>
+          <g data-art="keys">
+            <rect x="45" y="49" width="450" height="176" rx="12" fill="#f8f5ff"/>
+            <use href="#tutorial-stave" x="80" y="103"/>
+            <g color="#262238"><use href="#tutorial-note" x="159" y="142"/><use href="#tutorial-note" x="213" y="129"/></g>
+            <circle class="demo-click" cx="159" cy="142" r="15" fill="none" stroke="#9371d7" stroke-width="2"/>
+            <g class="demo-key-menu">
+              <rect x="214" y="72" width="253" height="132" rx="9" fill="#2e273e" stroke="#8e78b8"/>
+              <text x="231" y="96" fill="#f0e8ff" font-size="13">音高 · 一组琴键</text>
+              <rect x="232" y="111" width="172" height="70" rx="5" fill="#f8f5ff"/>
+              <path d="M257 112v69m24-69v69m25-69v69m24-69v69m25-69v69m24-69v69" stroke="#9f94b0"/>
+              <rect class="demo-key-light" x="307" y="112" width="22" height="68" rx="2" fill="#c9b3ff"/>
+              <path d="M251 111h12v43h-12zm24 0h12v43h-12zm49 0h12v43h-12zm25 0h12v43h-12zm24 0h12v43h-12z" fill="#332a49"/>
+              <rect x="414" y="113" width="40" height="30" rx="5" fill="#433657"/>
+              <text x="434" y="133" fill="#e1d0ff" text-anchor="middle" font-size="12">4 ↑</text>
+            </g>
+            <use href="#tutorial-pointer" x="163" y="145" class="demo-key-pointer"/>
+          </g>
+          <g data-art="drag">
+            <rect x="54" y="52" width="432" height="171" rx="12" fill="#f8f5ff"/>
+            <use href="#tutorial-stave" x="132" y="111"/>
+            <g color="#2a253c"><use href="#tutorial-note" x="209" y="150"/><use href="#tutorial-note" x="338" y="137"/></g>
+            <path d="M267 164v-77m-5 8 5-8 5 8" stroke="#8667c1" stroke-dasharray="3 4" fill="none"/>
+            <g class="demo-drag-note" color="#6b48ba"><use href="#tutorial-note" x="267" y="150"/><use href="#tutorial-pointer" x="275" y="155"/></g>
+            <g class="demo-drag-label"><rect x="289" y="87" width="83" height="24" rx="5" fill="#45325e"/><text x="330" y="104" text-anchor="middle" fill="#f3e7ff" font-size="12">松开应用</text></g>
+          </g>
+          <g data-art="marks">
+            <rect x="52" y="52" width="437" height="171" rx="12" fill="#f8f5ff"/>
+            <use href="#tutorial-stave" x="84" y="107"/>
+            <g color="#242031"><use href="#tutorial-note" x="171" y="146"/><use href="#tutorial-note" x="226" y="133"/><use href="#tutorial-note" x="322" y="120"/></g>
+            <circle class="demo-click" cx="196" cy="134" r="13" fill="none" stroke="#9472cf" stroke-width="2"/>
+            <g class="demo-mark-menu"><rect x="251" y="71" width="214" height="61" rx="8" fill="#2f273f" stroke="#917bb8"/>
+              <text x="269" y="96" font-size="12" fill="#e8ddff">插入符号</text>
+              <text x="269" y="116" font-size="15" font-style="italic" fill="#e3cfff">p　　mf　　f　　Ped.</text>
+            </g>
+            <text class="demo-mark-result" x="190" y="189" font-family="serif" font-weight="700" font-style="italic" font-size="25" fill="#613cac">mf</text>
+            <use href="#tutorial-pointer" x="201" y="137" class="demo-mark-pointer"/>
+          </g>
+          <g data-art="music" font-size="13">
+            <use href="#tutorial-demo-window"/>
+            <path d="M32 62h476" stroke="#534666"/>
+            <text x="52" y="49" fill="#bfb1d7">文件</text>
+            <text x="96" y="49" fill="#bfb1d7">编辑</text>
+            <rect x="137" y="32" width="51" height="24" rx="5" fill="#4d3a6a"/>
+            <text x="162.5" y="49" fill="#f1e5ff" text-anchor="middle">查看</text>
+            <g class="demo-music-menu">
+              <rect x="136" y="62" width="158" height="40" rx="7" fill="#342a49" stroke="#846da8"/>
+              <rect x="142" y="68" width="146" height="28" rx="4" fill="#4f3b6e"/>
+              <text x="152" y="87" fill="#f5ecff">AI 音乐转谱…</text>
+            </g>
+            <g class="demo-music-dialog">
+              <rect x="48" y="77" width="251" height="156" rx="8" fill="#30283e" stroke="#65547f"/>
+              <text x="62" y="100" fill="#f5ecff" font-weight="700">AI 音乐转谱</text>
+              <rect x="62" y="110" width="82" height="25" rx="4" fill="#4b3e60"/>
+              <text x="103" y="127" fill="#f0e6ff" text-anchor="middle">选择音频…</text>
+              <g class="demo-music-selection">
+                <text x="156" y="127" fill="#d9c7f2">练习片段.wav</text>
+                <rect x="62" y="147" width="106" height="27" rx="4" fill="#211c2c"/>
+                <rect x="177" y="147" width="108" height="27" rx="4" fill="#211c2c"/>
+                <text x="72" y="165" fill="#dfd2f1">0–12 秒</text>
+                <text x="187" y="165" fill="#dfd2f1">BPM 自动</text>
+                <rect x="171" y="186" width="114" height="25" rx="5" fill="#bca7f5"/>
+                <text x="228" y="203" fill="#231834" font-weight="700" text-anchor="middle">生成两种难度</text>
+                <path d="M62 221h223" stroke="#534666" stroke-width="3"/>
+                <path class="demo-music-progress" d="M62 221h223" stroke="#b79cf5" stroke-width="3" stroke-linecap="round"/>
+              </g>
+            </g>
+            <g class="demo-music-results">
+              <rect x="314" y="77" width="178" height="73" rx="7" fill="#f8f5ff"/>
+              <text x="326" y="98" fill="#4c346e" font-weight="700">入门</text>
+              <text x="478" y="98" fill="#655479" text-anchor="end">旋律</text>
+              <use href="#tutorial-short-stave" x="320" y="107"/>
+              <g color="#3d3152"><use href="#tutorial-note" x="351" y="132"/><use href="#tutorial-note" x="388" y="124"/><use href="#tutorial-note" x="426" y="116"/></g>
+              <rect x="314" y="160" width="178" height="73" rx="7" fill="#f8f5ff"/>
+              <text x="326" y="181" fill="#4c346e" font-weight="700">进阶</text>
+              <text x="478" y="181" fill="#655479" text-anchor="end">旋律与和弦</text>
+              <use href="#tutorial-short-stave" x="320" y="190"/>
+              <g color="#3d3152"><use href="#tutorial-note" x="351" y="216"/><use href="#tutorial-note" x="385" y="209"/><use href="#tutorial-note" x="429" y="200"/>
+                <ellipse cx="429" cy="209" rx="6" ry="4" transform="rotate(-16 429 209)" fill="currentColor"/>
+                <ellipse cx="429" cy="218" rx="6" ry="4" transform="rotate(-16 429 218)" fill="currentColor"/>
+              </g>
+            </g>
+            <use href="#tutorial-pointer" x="160" y="51" class="demo-music-pointer"/>
+          </g>
+          <g data-art="chords" font-size="13">
+            <use href="#tutorial-demo-window"/>
+            <rect x="46" y="41" width="40" height="119" rx="8" fill="#242032" stroke="#5d4e74"/>
+            <g fill="none" stroke="#bfb0d4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <use href="#i-layers" x="56" y="49" width="20" height="20"/>
+              <rect x="50" y="80" width="32" height="34" rx="5" fill="#554076" stroke="none"/>
+              <use href="#i-chord" x="56" y="87" width="20" height="20" color="#e5d4ff" stroke="#e5d4ff"/>
+              <use href="#i-plug" x="56" y="125" width="20" height="20"/>
+            </g>
+            <use href="#tutorial-pointer" x="72" y="104" class="demo-chord-pointer"/>
+            <text x="106" y="74" fill="#f2e9fd" font-weight="700">实时和弦</text>
+            <text x="106" y="96" fill="#cbbce1">同时按住四个键</text>
+            <g fill="#4a3d5d">
+              <rect x="106" y="111" width="36" height="34" rx="5"/><rect x="151" y="111" width="36" height="34" rx="5"/>
+              <rect x="196" y="111" width="36" height="34" rx="5"/><rect x="241" y="111" width="36" height="34" rx="5"/>
+            </g>
+            <g class="demo-chord-held" fill="#775caa">
+              <rect x="106" y="111" width="36" height="34" rx="5"/><rect x="151" y="111" width="36" height="34" rx="5"/>
+              <rect x="196" y="111" width="36" height="34" rx="5"/><rect x="241" y="111" width="36" height="34" rx="5"/>
+            </g>
+            <text y="133" text-anchor="middle" fill="#fff6ff" font-weight="700"><tspan x="124">Z</tspan><tspan x="169">A</tspan><tspan x="214">D</tspan><tspan x="259">G</tspan></text>
+            <text y="164" text-anchor="middle" fill="#d6c7ea"><tspan x="124">C3</tspan><tspan x="169">C4</tspan><tspan x="214">E4</tspan><tspan x="259">G4</tspan></text>
+            <text x="106" y="208" fill="#d6c7ea">C4 为左右手分界</text>
+            <text x="106" y="228" fill="#bfb1d7">松开琴键，音符消失</text>
+            <text x="306" y="52" fill="#d9c9ed">当前和弦</text>
+            <text class="demo-chord-held" x="490" y="52" text-anchor="end" fill="#e0c8ff" font-weight="700">C 大三和弦</text>
+            <text class="demo-chord-wait" x="490" y="52" text-anchor="end" fill="#d9c9ed">等待弹奏</text>
+            <rect x="303" y="62" width="189" height="82" rx="7" fill="#f8f5ff"/>
+            <rect x="303" y="154" width="189" height="79" rx="7" fill="#f8f5ff"/>
+            <text x="315" y="82" fill="#4c346e" font-weight="700">右手 · 高音谱表</text>
+            <text x="315" y="174" fill="#4c346e" font-weight="700">左手 · 低音谱表</text>
+            <use href="#tutorial-short-stave" x="315" y="92"/>
+            <use href="#tutorial-short-stave" x="315" y="186"/>
+            <path d="M327 126c6 7 15-1 12-7l-7-27c-2-9 5-14 9-9 7 9-5 14-10 19-8 8-3 15 5 12 5-2 4-10-1-8" fill="none" stroke="#534065" stroke-width="1.7"/>
+            <path d="M326 187c10-6 19 0 12 11-3 4-8 7-12 8" fill="none" stroke="#534065" stroke-width="1.7"/>
+            <circle cx="327" cy="189" r="2.7" fill="#534065"/><circle cx="343" cy="190" r="1.4" fill="#534065"/><circle cx="343" cy="197" r="1.4" fill="#534065"/>
+            <g class="demo-chord-held" fill="#6b45a1" stroke="#6b45a1">
+              <path d="M392 132h19m-5 0v-34M406 206v-23" fill="none" stroke-width="1.6"/>
+              <ellipse cx="401" cy="132" rx="5.5" ry="3.2" transform="rotate(-16 401 132)"/>
+              <ellipse cx="401" cy="124" rx="5.5" ry="3.2" transform="rotate(-16 401 124)"/>
+              <ellipse cx="401" cy="116" rx="5.5" ry="3.2" transform="rotate(-16 401 116)"/>
+              <ellipse cx="401" cy="206" rx="5.5" ry="3.2" transform="rotate(-16 401 206)"/>
+            </g>
+          </g>
+          <g data-art="practice" font-size="13">
+            <use href="#tutorial-demo-window"/>
+            <text x="53" y="50" fill="#ebdfff" font-weight="700">五线谱 · 弹对才前进</text>
+            <rect x="49" y="65" width="442" height="114" rx="7" fill="#f8f5ff"/>
+            <g transform="translate(79 102) scale(1.43 1)"><use href="#tutorial-stave"/></g>
+            <text x="148" y="91" fill="#655479">1</text>
+            <text x="294" y="91" fill="#655479">2</text>
+            <g color="#292138"><use href="#tutorial-note" x="166" y="147"/><use href="#tutorial-note" x="210" y="141"/><use href="#tutorial-note" x="250" y="135"/>
+              <use href="#tutorial-note" x="321" y="141"/><use href="#tutorial-note" x="378" y="134"/><use href="#tutorial-note" x="432" y="128"/>
+            </g>
+            <rect class="demo-practice-marker" x="305" y="105" width="34" height="54" rx="5" fill="#9b75dc" fill-opacity=".23" stroke="#7850b6" stroke-width="1.6"/>
+            <circle class="demo-click" cx="321" cy="141" r="15" fill="none" stroke="#9472cf" stroke-width="2"/>
+            <rect x="49" y="190" width="442" height="43" rx="7" fill="#382e4b"/>
+            <text class="demo-practice-pick" x="66" y="216" fill="#eadcff">已定位第 2 小节</text>
+            <text class="demo-practice-running" x="66" y="216" fill="#eadcff">第 2 小节 · 正在练习</text>
+            <rect x="387" y="199" width="90" height="25" rx="5" fill="#bca7f5"/>
+            <text class="demo-practice-start" x="432" y="216" fill="#221936" text-anchor="middle" font-weight="700">开始练习</text>
+            <text class="demo-practice-running" x="432" y="216" fill="#221936" text-anchor="middle" font-weight="700">结束练习</text>
+            <use href="#tutorial-pointer" x="320" y="140" class="demo-practice-pointer"/>
+          </g>
+        </svg>
+        <figcaption><span class="tutorial-live-dot"></span>操作演示 <output id="tutorial-count"></output></figcaption>
+      </figure>
+      <section class="tutorial-instructions" aria-live="polite">
+        <p class="tutorial-kicker" id="tutorial-topic"></p><h3 id="tutorial-lesson-title"></h3>
+        <p id="tutorial-description"></p>
+        <div id="tutorial-tip" class="tutorial-tip"></div>
+      </section>
+    </div>
+    <footer class="tutorial-footer">
+      <div><button id="tutorial-replay">重播动画</button><button id="tutorial-pause">暂停</button></div>
+      <div><button id="tutorial-prev">上一步</button><button id="tutorial-next" class="primary">下一步</button></div>
+    </footer>
+  </dialog>
+
+  <dialog id="metadata-dialog">
+    <form id="metadata-form">
+      <header><h2>校对曲名与速度</h2><button type="button" class="icon-button close-dialog" aria-label="关闭曲名与速度"><svg class="icon"><use href="#i-close"/></svg></button></header>
+      <label class="field">曲名<input id="metadata-title" maxlength="160" required></label>
+      <label class="field metadata-tempo">开头速度（BPM）<input id="metadata-bpm" type="number" min="30" max="300" step="1" required></label>
+      <p class="muted" id="metadata-hint"></p>
+      <footer><button type="button" class="close-dialog">取消</button><button class="primary" type="submit">应用曲名与速度</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="recent-dialog">
+    <header><h2>最近打开</h2><button class="icon-button close-dialog" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></header>
+    <div id="recent-list" class="recent-list"></div>
+  </dialog>
+
+  <dialog id="export-dialog" class="export-dialog">
+    <header><h2>导出与试听</h2><button class="icon-button close-dialog" aria-label="关闭导出"><svg class="icon"><use href="#i-close"/></svg></button></header>
+    <div class="fields three">
+      <label class="field">来源<select id="export-source"><option value="score">当前谱面</option><option value="last">原始演奏</option><option value="track">选定音轨</option><option value="mix">全轨混音</option></select></label>
+      <label class="field">范围<select id="export-range"><option value="whole">完整范围</option><option value="bars">小节范围</option><option value="seconds">时间范围（秒）</option></select></label>
+      <label class="field">速度<select id="export-rate"><option value="original">原速</option><option value="custom">自定义 BPM</option></select></label>
+    </div>
+    <div class="fields three">
+      <label class="field" id="export-from-label" hidden><span>起点</span><input id="export-from" type="number" min="0" value="1"></label>
+      <label class="field" id="export-to-label" hidden><span>终点</span><input id="export-to" type="number" min="0" value="2"></label>
+      <label class="field" id="export-bpm-label" hidden>BPM<input id="export-bpm" type="number" min="30" max="300" value="84"></label>
+    </div>
+    <output id="export-summary" class="export-summary"></output>
+    <canvas id="export-waveform" width="720" height="86" aria-label="导出音频波形"></canvas>
+    <output id="export-status" role="status"></output>
+    <footer><button id="preview-export"><svg class="icon"><use href="#i-play"/></svg>试听所选范围</button><button id="export-confirm" class="primary"><svg class="icon"><use href="#i-download"/></svg>保存导出文件</button></footer>
+  </dialog>
+</body>
+</html>

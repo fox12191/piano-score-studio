@@ -1,0 +1,11 @@
+export const scoreFormats = ['musicxml', 'xml', 'mxl'];
+export const scanFormats = ['pdf', 'png', 'jpg', 'jpeg', 'tif', 'tiff'];
+export const maxScoreBytes = 20 * 1024 * 1024;
+export const projectExtension = 'piano';
+export const readableFormats = [...scoreFormats, ...scanFormats, projectExtension];
+export const maxProjectBytes = 64 * 1024 * 1024;
+export const musicFormats = ['wav', 'mp3', 'flac', 'ogg'];
+export const maxMusicBytes = 64 * 1024 * 1024;
+export const maxMusicSeconds = 120;
+export const musicSampleRate = 22050;
+export const songSampleRate = 44100;

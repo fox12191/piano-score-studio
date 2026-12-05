@@ -1,0 +1,54 @@
+{
+  "name": "piano-score-studio",
+  "version": "0.8.0",
+  "productName": "琴谱工作台",
+  "main": "desktop/main.mjs",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "vite build",
+    "start": "electron .",
+    "package:win": "npm run build && node scripts/package-win.mjs",
+    "android:add": "cap add android",
+    "android:sync": "npm run build && cap sync android",
+    "package:android": "npm run build && cap sync android && node scripts/package-android.mjs",
+    "setup:omr": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-omr.ps1",
+    "setup:song": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-song.ps1",
+    "test": "playwright test",
+    "test:omr": "playwright test --project=omr"
+  },
+  "dependencies": {
+    "@breezystack/lamejs": "1.2.7",
+    "@capacitor/android": "8.6.0",
+    "@capacitor/core": "8.6.0",
+    "@capacitor/filesystem": "8.1.5",
+    "@capacitor/share": "8.0.3",
+    "@spotify/basic-pitch": "1.0.1",
+    "@tensorflow/tfjs": "3.21.0",
+    "@tonejs/midi": "2.0.28",
+    "jspdf": "4.2.1",
+    "jszip": "3.10.1",
+    "libflacjs": "5.6.0",
+    "opensheetmusicdisplay": "2.2.1",
+    "pdfjs-dist": "6.5.438",
+    "utif": "3.1.0",
+    "vexflow": "1.2.93"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.0",
+    "@electron/packager": "20.3.0",
+    "@playwright/test": "1.65.0",
+    "electron": "45.2.3",
+    "sharp": "0.35.5",
+    "vite": "7.3.7"
+  },
+  "overrides": {
+    "esbuild": "0.28.1",
+    "@electron/asar": {
+      "glob": "14.0.4",
+      "minimatch": "11.0.5"
+    }
+  }
+}
