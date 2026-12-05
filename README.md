@@ -8,8 +8,8 @@
 
 打开 [GitHub Releases → Latest](https://github.com/fox12191/piano-score-studio/releases/latest)，下载适合设备的安装包：
 
-- **Windows 64 位**：下载 `琴谱工作台-0.8.0-Windows-x64.zip`，解压后运行 `PianoScoreStudio.exe`。这是免安装版本，首次下载文件较大，因为包含离线音频分析组件。
-- **Android**：下载 `琴谱工作台-Android-v0.8.0.apk`，在手机上打开并按系统提示安装。此 APK 使用调试签名，适合个人安装。
+- **Windows 64 位**：下载 `PianoScoreStudio-0.8.0-Windows-x64.zip`，解压后运行 `PianoScoreStudio.exe`。这是免安装版本，首次下载文件较大，因为包含离线音频分析组件。
+- **Android**：下载 `PianoScoreStudio-Android-v0.8.0.apk`，在手机上打开并按系统提示安装。此 APK 使用调试签名，适合个人安装。
 - 发布页同时提供 SHA-256 校验文件。源码和构建说明见本仓库其余目录。
 
 ## 功能一览
